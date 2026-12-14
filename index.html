@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1B3F">
-<meta name="starlite-build" content="20261111141523">
+<meta name="starlite-build" content="20261214182433">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%230B1B3F%27/%3E%3Crect%20x%3D%278%27%20y%3D%278%27%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2712%27%20fill%3D%27%232F6BFF%27/%3E%3Cpath%20d%3D%27M32%2014l4.8%2011.6L48%2030l-11.2%204.4L32%2046l-4.8-11.6L16%2030l11.2-4.4z%27%20fill%3D%27%23fff%27/%3E%3C/svg%3E">
 <title>STARLITE Technician App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -295,6 +295,8 @@ td.wrapcell{white-space:normal;min-width:220px;max-width:360px}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .photos a{display:block;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--sunk);border:1px solid var(--line)}
 .photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos figure{margin:0;display:grid;gap:4px}.photos figcaption{font-size:12px;font-weight:700;color:var(--muted)}
+.evi-t{display:flex;gap:4px}
 .toast{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:1100;max-width:min(440px,calc(100% - 36px));padding:13px 16px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:var(--shadow)}
 .toast.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok)}
 .toast.bad{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad)}
@@ -342,6 +344,7 @@ td.wrapcell{white-space:normal;min-width:220px;max-width:360px}
     <a href="#absensi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Monitoring absensi</a>
     <a href="#report"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Monitoring report IKR</a>
     <a href="#progres"><svg class="ic" viewBox="0 0 24 24"><path d="M3 20h18M6 20V10M11 20V5M16 20v-7M21 20V8"/></svg>Monitoring progress</a>
+    <a href="#mitra"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4c8 0 4 16 16 16"/><circle cx="4" cy="4" r="2"/><circle cx="20" cy="20" r="2"/></svg>Tarikan kabel DW / PRECON</a>
     <div class="navlbl">Finance</div>
     <a href="#finance"><svg class="ic" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>Finance<span id="navKas" class="nbadge" hidden></span></a>
     <div class="navlbl">Kelola</div>
@@ -473,6 +476,25 @@ td.wrapcell{white-space:normal;min-width:220px;max-width:360px}
     </div>
   </section>
 
+  <!-- REPORT TARIKAN KABEL DW / PRECON -->
+  <section id="pMitra" class="page" hidden>
+    <div class="card filters">
+      <label class="f">Dari <input id="xDari" type="date" class="in"></label>
+      <label class="f">Sampai <input id="xSampai" type="date" class="in"></label>
+      <label class="f">Teknisi <select id="xTek" class="in"><option value="">Semua teknisi</option></select></label>
+      <label class="f" style="flex:1;min-width:200px">Cari <input id="xCari" class="in" placeholder="Mitra, stasiun, ID ODC / ODP"></label>
+      <button id="xMuat" class="btn pri" type="button">Tampilkan</button>
+      <button id="xXls" class="btn xl" type="button">Excel</button>
+    </div>
+    <div id="xKpi" class="kpis"></div>
+    <div class="card" style="padding:0">
+      <div class="row" style="padding:16px 20px 12px"><h2>Report tarikan kabel DW / PRECON</h2><span class="spacer"></span><span id="xN" class="count"></span></div>
+      <div class="tablewrap" style="border:0;border-radius:0;border-top:1px solid var(--line)">
+        <table><thead><tr><th>Tanggal</th><th>Teknisi</th><th>Nama mitra</th><th>Stasiun</th><th>ID ODC</th><th>ID ODP</th><th>Kabel DW (m)</th><th>Evidence</th><th>Aksi</th></tr></thead><tbody id="xBody"></tbody></table>
+      </div>
+    </div>
+  </section>
+
   <!-- AKUN -->
   <section id="pAkun" class="page" hidden>
     <div class="card" style="padding:0">
@@ -498,7 +520,7 @@ td.wrapcell{white-space:normal;min-width:220px;max-width:360px}
       </div>
       <fieldset class="f" style="border:0;padding:0;margin:0"><legend style="padding:0;margin-bottom:8px">Jenis pekerjaan (menentukan menu report di APK)</legend>
         <div class="row">
-          <label class="ck"><input type="checkbox" id="akIkr" checked> Report IKR <span class="sub">(pelanggan)</span></label>
+          <label class="ck"><input type="checkbox" id="akIkr" checked> Report IKR <span class="sub">(pelanggan + tarikan kabel DW / PRECON)</span></label>
           <label class="ck"><input type="checkbox" id="akPrg"> Pembangunan FTTH / Civil <span class="sub">(Daily Report Progress)</span></label>
         </div>
       </fieldset>
@@ -596,7 +618,7 @@ async function masuk(){
   $('#gate').hidden = true; $('#shell').hidden = false;
   $('#admNama').textContent = S.me.nama; $('#admUser').textContent = '@' + S.me.username; $('#admAv').textContent = S.me.nama[0].toUpperCase();
   $('#hNama').textContent = S.me.nama;
-  const t = hariIni(); $('#aDari').value = t; $('#aSampai').value = t; $('#rDari').value = geser(t, -6); $('#rSampai').value = t; $('#gDari').value = geser(t, -6); $('#gSampai').value = t;
+  const t = hariIni(); $('#aDari').value = t; $('#aSampai').value = t; $('#rDari').value = geser(t, -6); $('#rSampai').value = t; $('#gDari').value = geser(t, -6); $('#gSampai').value = t; $('#xDari').value = geser(t, -6); $('#xSampai').value = t;
   try { const l = await sb.from('lokasi').select('*').order('nama'); S.lokasi = l.data || []; } catch(_){}
   $('#fBulan').value = t.slice(0, 7);
   muatAkun(true).catch(() => {});
@@ -620,19 +642,20 @@ function onLive(p){
   if (p.jenis === 'admin') return;
   clearTimeout(liveT); liveT = setTimeout(() => segarkan(true), 600);
   const nama = String(p.nama || 'Teknisi').slice(0, 60);
-  const t = {report:`Report baru masuk dari ${nama}`, progres:`Report progress baru dari ${nama}`, absen:`${nama} baru saja absen`}[p.jenis];
+  const t = {report:`Report baru masuk dari ${nama}`, progres:`Report progress baru dari ${nama}`, mitra:`Report tarikan DW / PRECON baru dari ${nama}`, absen:`${nama} baru saja absen`}[p.jenis];
   if (t) toast(t, 'info');
 }
 function segarkan(paksa){
   if (!S.token || !$('#modal').hidden || (paksa !== true && document.visibilityState !== 'visible')) return;
   const h = hariIni();
   if (S.hari && h !== S.hari){ // ganti hari: geser filter "sampai" yang tadinya hari ini
-    [['#rSampai'], ['#gSampai'], ['#aDari'], ['#aSampai']].forEach(([s]) => { if ($(s).value === S.hari) $(s).value = h; }); S.hari = h;
+    [['#rSampai'], ['#gSampai'], ['#xSampai'], ['#aDari'], ['#aSampai']].forEach(([s]) => { if ($(s).value === S.hari) $(s).value = h; }); S.hari = h;
   }
   const p = halaman();
   if (p === 'ringkasan') muatRingkasan(true);
   if (p === 'report') muatReport(true);
   if (p === 'progres') muatProgres(true);
+  if (p === 'mitra') muatMitra(true);
   if (p === 'absensi') muatAbsensi(true);
   if (p === 'finance' || p === 'ringkasan') muatKasbon(true).then(() => { if (p === 'finance') renderFinance(); if (p === 'ringkasan' && S.stat) renderRingkasan(S.lapHariIni || [], S.absHariIni || []); }).catch(() => {});
   else muatKasbon(true).catch(() => {});
@@ -640,7 +663,7 @@ function segarkan(paksa){
 function stempel(){ $('#upd').textContent = 'Diperbarui ' + fJamD.format(new Date()); }
 
 /* ================= NAVIGASI ================= */
-const PAGES = {ringkasan:['Dashboard', muatRingkasan], absensi:['Monitoring absensi', muatAbsensi], report:['Monitoring report IKR', muatReport], progres:['Monitoring progress · pembangunan FTTH / civil', muatProgres],
+const PAGES = {ringkasan:['Dashboard', muatRingkasan], absensi:['Monitoring absensi', muatAbsensi], report:['Monitoring report IKR', muatReport], progres:['Monitoring progress · pembangunan FTTH / civil', muatProgres], mitra:['Monitoring tarikan kabel DW / PRECON', muatMitra],
                finance:['Finance · Request kasbon', bukaFinance], akun:['Akun teknisi', () => muatAkun()], tambah:['Tambah akun', bukaTambah]};
 const halaman = () => PAGES[location.hash.slice(1)] ? location.hash.slice(1) : 'ringkasan';
 window.addEventListener('hashchange', route);
@@ -1111,6 +1134,88 @@ $('#gXls').addEventListener('click', () => excel(`report-progress_${$('#gDari').
   prgFilter().map(x => [x.tanggal, fJamD.format(new Date(x.waktu)), x.teknisi, x.stasiun, x.no_po || '', x.hp_po || '', x.hp_pembangunan || '', x.hp_rfs || '',
     triTeks(x.otb), triTeks(x.odc), triTeks(x.odp), x.segmen || '', (x.items || []).map(i => `${i.grup ? i.grup + ' - ' : ''}${i.nama}: ${triTeks([i.target, i.realisasi, i.sisa])}`).join('; '), x.remark || '', teksProgres(x)])));
 
+/* ================= REPORT MITRA ================= */
+S.mitra = [];
+const EVI_A = [['odc', 'ODC'], ['odp', 'ODP'], ['kabel', 'Kabel']];
+const fMeter = v => (v == null || v === '') ? '' : Number(v).toLocaleString('id-ID', {maximumFractionDigits:1});
+function teksMitra(x){
+  return ['*Report Tarikan Kabel DW / PRECON*', tglSlash(x.tanggal), `Nama Mitra : ${x.nama_mitra || ''}`, `Nama Stasiun : ${x.stasiun || ''}`, `ID ODC : ${x.id_odc || ''}`,
+    `ID ODP : ${x.id_odp || ''}`, `Panjang Kabel DW : ${fMeter(x.kabel_dw)} m`, `Teknisi : ${x.teknisi || ''}`].join('\n');
+}
+async function muatMitra(diam){
+  const d = $('#xDari').value, s = $('#xSampai').value;
+  if (!d || !s || d > s) return toast('Rentang tanggal tidak valid.', 'bad');
+  if (!diam) $('#xBody').innerHTML = '<tr><td colspan="9"><div class="loading"><span class="spin"></span> Memuat…</div></td></tr>';
+  try {
+    S.mitra = (await rpc('admin_mitra', {p_dari:d, p_sampai:s})) || [];
+    const v = $('#xTek').value, names = [...new Set(S.mitra.map(x => x.teknisi))].sort();
+    $('#xTek').innerHTML = '<option value="">Semua teknisi</option>' + names.map(n => `<option>${esc(n)}</option>`).join(''); $('#xTek').value = names.includes(v) ? v : '';
+    renderMitra(); stempel();
+  } catch(e){ if (!diam) err(e); }
+}
+function mitraFilter(){ const t = $('#xTek').value, q = $('#xCari').value.trim().toLowerCase();
+  return S.mitra.filter(x => (!t || x.teknisi === t) && (!q || `${x.nama_mitra} ${x.stasiun} ${x.id_odc} ${x.id_odp}`.toLowerCase().includes(q))); }
+function renderMitra(){
+  const rows = mitraFilter(), kabel = rows.reduce((a, x) => a + (Number(x.kabel_dw) || 0), 0);
+  $('#xN').textContent = `${rows.length} report`;
+  $('#xKpi').innerHTML = [kpi('Report tarikan', rows.length, 't-e', 'rep', 'pada filter'), kpi('Kabel DW', fMeter(kabel) + ' m', 't-v', 'kabel', 'total panjang'),
+    kpi('Mitra', new Set(rows.map(x => x.nama_mitra.toLowerCase())).size, 't-ok', 'tek', 'mitra berbeda'), kpi('ODP', new Set(rows.map(x => x.id_odp)).size, 't-e', 'today', 'ID ODP unik')].join('');
+  $('#xBody').innerHTML = rows.length ? rows.map(x => `<tr class="click" data-mitra="${x.id}"><td class="num">${tglLabel(x.tanggal)} <span class="sub">${jamDari(x.waktu)}</span></td><td>${esc(x.teknisi)}</td>
+    <td><b>${esc(x.nama_mitra)}</b></td><td>${esc(x.stasiun)}</td><td class="num">${esc(x.id_odc)}</td><td class="num">${esc(x.id_odp)}</td><td class="num">${esc(fMeter(x.kabel_dw))}</td>
+    <td><div class="evi-t">${EVI_A.map(([k, l]) => x['foto_' + k] ? `<img class="thumbsm" src="${esc(fotoUrl(x['foto_' + k]))}" alt="Foto ${l}" title="Foto ${l}" loading="lazy">` : '').join('') || '<span class="sub">-</span>'}</div></td>
+    <td><button class="btn sm" type="button">Detail</button></td></tr>`).join('') : '<tr><td colspan="9" class="empty" style="padding-left:16px">Belum ada report tarikan DW / PRECON pada filter ini.</td></tr>';
+}
+['#xTek', '#xCari'].forEach(s => $(s).addEventListener('input', renderMitra));
+$('#xMuat').addEventListener('click', () => muatMitra());
+$('#xBody').addEventListener('click', e => { const tr = e.target.closest('[data-mitra]'); if (tr) detailMitra(S.mitra.find(x => x.id === tr.dataset.mitra)); });
+$('#xXls').addEventListener('click', () => excel(`report-tarikan-dw-precon_${$('#xDari').value}_${$('#xSampai').value}.xlsx`, 'Tarikan DW PRECON',
+  ['Tanggal','Jam','Teknisi','Nama Mitra','Nama Stasiun','ID ODC','ID ODP','Panjang Kabel DW (m)','Foto ODC','Foto ODP','Foto Kabel'],
+  mitraFilter().map(x => [x.tanggal, jamDari(x.waktu), x.teknisi, x.nama_mitra, x.stasiun, x.id_odc, x.id_odp, Number(x.kabel_dw), ...EVI_A.map(([k]) => x['foto_' + k] ? fotoUrl(x['foto_' + k]) : '')])));
+function detailMitra(x){
+  if (!x) return;
+  panel(`<div class="row"><div><h2 style="font-size:18px;margin:0">${esc(x.nama_mitra)} · ${esc(x.stasiun)}</h2><span class="sub">${esc(x.teknisi)} · ${esc(fWaktuD(x.waktu))}</span></div><span class="spacer"></span><button class="btn sm" type="button" data-tutup>Tutup</button></div>
+    <pre class="prg-pre">${esc(teksMitra(x))}</pre>
+    ${EVI_A.some(([k]) => x['foto_' + k]) ? `<div><h2 style="margin-bottom:8px;font-size:16px">Evidence foto</h2><div class="photos">${EVI_A.map(([k, l]) => x['foto_' + k]
+      ? `<figure><a href="${esc(fotoUrl(x['foto_' + k]))}" target="_blank" rel="noopener"><img src="${esc(fotoUrl(x['foto_' + k]))}" alt="Foto ${l}" loading="lazy"></a><figcaption>Foto ${l}</figcaption></figure>` : '').join('')}</div></div>` : ''}
+    ${x.diedit_at ? `<p class="sub">Diedit oleh ${esc(x.diedit_oleh || 'Boss Ridho')} · ${esc(fWaktuD(x.diedit_at))}</p>` : ''}
+    <div class="row"><button class="btn pri sm" type="button" data-copy>Salin report</button><button class="btn sm" type="button" data-edit>Edit report</button><span class="spacer"></span><button class="btn sm" type="button" data-hapus style="color:var(--bad)">Hapus report</button></div>`);
+  $('#panel [data-copy]').addEventListener('click', () => salinTeks(teksMitra(x)));
+  $('#panel [data-edit]').addEventListener('click', () => editMitra(x));
+  $('#panel [data-hapus]').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    if (b.dataset.yakin !== '1'){ b.dataset.yakin = '1'; b.textContent = 'Klik lagi untuk menghapus'; return; }
+    try { await rpc('admin_hapus_mitra', {p_id:x.id}); tutup(); toast('Report tarikan dihapus.'); muatMitra(true); } catch(z){ err(z); }
+  });
+}
+function editMitra(x){
+  const nv = v => v == null ? '' : esc(String(v));
+  panel(`<div class="row"><h2 style="font-size:18px">Edit report tarikan kabel DW / PRECON</h2><span class="spacer"></span><button class="btn sm" type="button" data-tutup>Tutup</button></div>
+    <p class="sub">Teknisi: <b>${esc(x.teknisi)}</b> · ${esc(fWaktuD(x.waktu))}</p>
+    <form id="fEdMitra" class="stack" novalidate>
+      <label class="f">Tanggal<input class="in" type="date" name="tanggal" value="${nv(x.tanggal)}"></label>
+      <label class="f">Nama mitra<input class="in" name="nama_mitra" value="${nv(x.nama_mitra)}" maxlength="150"></label>
+      <label class="f">Nama stasiun<input class="in" name="stasiun" value="${nv(x.stasiun)}" maxlength="150"></label>
+      <div class="row"><label class="f" style="flex:1">ID ODC<input class="in mono" name="id_odc" value="${nv(x.id_odc)}" maxlength="150"></label><label class="f" style="flex:1">ID ODP<input class="in mono" name="id_odp" value="${nv(x.id_odp)}" maxlength="150"></label></div>
+      <label class="f">Panjang kabel DW (m)<input class="in mono" name="kabel_dw" value="${nv(x.kabel_dw)}" inputmode="decimal" maxlength="10"></label>
+      <div class="row"><button class="btn pri" type="submit">Simpan perubahan</button><button class="btn" type="button" data-batal>Batal</button></div>
+    </form>`);
+  const F = $('#fEdMitra');
+  F.querySelector('[data-batal]').addEventListener('click', () => detailMitra(x));
+  F.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = n => F.elements[n].value.trim(), kab = angkaAtauNull(v('kabel_dw'));
+    const kosong = [['nama_mitra', 'Nama mitra'], ['stasiun', 'Nama stasiun'], ['id_odc', 'ID ODC'], ['id_odp', 'ID ODP']].find(([n]) => !v(n));
+    if (kosong) return toast(kosong[1] + ' wajib diisi.', 'bad');
+    if (kab == null || kab < 0) return toast('Panjang kabel DW harus angka (meter).', 'bad');
+    const b = e.submitter; b.disabled = true;
+    try {
+      const r = await rpc('admin_ubah_mitra', {p_id:x.id, p_tanggal:v('tanggal') || null, p_nama_mitra:v('nama_mitra'), p_stasiun:v('stasiun'), p_id_odc:v('id_odc'), p_id_odp:v('id_odp'), p_kabel_dw:kab});
+      const i = S.mitra.findIndex(z => z.id === x.id); if (i >= 0) S.mitra[i] = r;
+      toast('Report tarikan diperbarui.'); detailMitra(r); renderMitra();
+    } catch(z){ err(z); } finally { b.disabled = false; }
+  });
+}
+
 /* ================= AKUN ================= */
 async function muatAkun(diam){
   try { S.akun = await rpc('admin_daftar_akun', {}); renderAkun(); } catch(e){ if (!diam) err(e); }
@@ -1474,6 +1579,17 @@ label.f{display:grid;gap:6px;font-size:12px;font-weight:700;color:var(--muted);l
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
 .thumb{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--sunk);border:1px solid var(--line)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.evi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.evi-s{display:grid;gap:6px;align-content:start}
+.evi-s > b{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.evi-ph{position:relative;aspect-ratio:3/4;border-radius:12px;border:1.5px dashed var(--line);background:var(--sunk);display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:12px;text-align:center;padding:4px}
+.evi-ph.ada{border-style:solid}
+.evi-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.evi-ph button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-weight:800;cursor:pointer}
+.evi-s .btn{padding:8px 4px;font-size:12px}
+.evi-v{display:none;margin-top:4px;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;grid-column:1/-1}
+.evi-v a{display:grid;gap:3px;text-decoration:none;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}
+.evi-v img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:var(--sunk)}
 .thumb button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-weight:800;cursor:pointer}
 
 .prof{display:flex;gap:14px;align-items:center}
@@ -1571,7 +1687,9 @@ details.set .in-body{padding:0 18px 18px;display:grid;gap:12px}
 .chipset{display:flex;flex-wrap:wrap;gap:6px}
 .chipset button{border:1px dashed var(--electric);background:var(--e-soft);border-radius:999px;padding:7px 11px;font-weight:700;font-size:12px;color:var(--electric-2);cursor:pointer}
 .prg-pre{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.5;background:var(--sunk);border-radius:12px;padding:12px;margin-top:4px;display:none;overflow-wrap:anywhere}
+.item .prg-pre{grid-column:1/-1}
 .item.open .prg-pre{display:block}
+.item.open .evi-v{display:grid}
 
 /* summary progress di menu akun */
 .hp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -1654,7 +1772,7 @@ html,body{overscroll-behavior-y:contain}
 
   <!-- REPORT -->
   <section id="vReport" class="view" hidden>
-    <div id="repJenis" class="seg" hidden><button type="button" data-j="IKR" aria-pressed="true">Report IKR</button><button type="button" data-j="PROGRES" aria-pressed="false">Pembangunan FTTH / Civil</button></div>
+    <div id="repJenis" class="seg" hidden><button type="button" data-j="IKR" aria-pressed="true">Report IKR</button><button type="button" data-j="PROGRES" aria-pressed="false">Pembangunan FTTH / Civil</button><button type="button" data-j="MITRA" aria-pressed="false">Tarikan DW / PRECON</button></div>
     <div id="ikrWrap" class="stack" style="gap:16px">
     <form id="fRep" class="card stack" novalidate>
       <div class="row"><h2>FORM REPORT TEKNISI</h2><span class="spacer"></span><span class="pill e" id="repTgl"></span></div>
@@ -1725,6 +1843,34 @@ html,body{overscroll-behavior-y:contain}
       <div class="row"><h3>Riwayat report progress</h3><span class="spacer"></span><span id="prgN" class="sub"></span></div>
       <input id="prgCari" class="in" placeholder="Cari stasiun / No. PO" autocomplete="off">
       <div id="prgList" class="list"></div>
+    </div>
+    </div>
+
+    <div id="mitraWrap" class="stack" style="gap:16px" hidden>
+    <form id="fMitra" class="card stack" novalidate>
+      <div class="row"><h2>REPORT TARIKAN KABEL DW / PRECON</h2><span class="spacer"></span><span class="pill e" id="mitraTgl"></span></div>
+      <button id="mitraIsi" class="btn sm" type="button" style="justify-self:start">Isi dari report terakhir</button>
+      <label class="f">Nama mitra <input id="mNama" class="in" maxlength="150" autocomplete="off" placeholder="PT Mitra Jaya"></label>
+      <label class="f">Nama stasiun <input id="mStasiun" class="in" maxlength="150" list="dlStasiun" autocomplete="off" placeholder="Rangkasbitung"></label>
+      <div class="grid2">
+        <label class="f">ID ODC <input id="mOdc" class="in mono" maxlength="150" autocomplete="off" autocapitalize="characters" placeholder="ODC-RKB-FA"></label>
+        <label class="f">ID ODP <input id="mOdp" class="in mono" maxlength="150" autocomplete="off" autocapitalize="characters" placeholder="ODP-RKB-FA/01"></label>
+      </div>
+      <label class="f">Panjang kabel DW (m) <input id="mKabel" class="in mono" maxlength="10" inputmode="decimal" autocomplete="off" placeholder="150"></label>
+      <div class="stack" style="gap:8px">
+        <h3>Evidence foto <span class="sub" style="font-weight:600">(opsional)</span></h3>
+        <div id="mEvi" class="evi"></div>
+        <input id="mFileCam" type="file" accept="image/*" capture="environment" hidden>
+        <input id="mFileGal" type="file" accept="image/*" hidden>
+      </div>
+      <p class="sub">Semua kolom wajib diisi, foto evidence boleh dilampirkan. Tanggal, jam &amp; nama teknisi tersimpan otomatis. Isian teks tersimpan di HP selama belum dikirim.</p>
+      <div class="grid2"><button id="mitraSalin" class="btn" type="button">SALIN REPORT</button><button id="btnMitra" class="btn pri" type="submit">SIMPAN REPORT</button></div>
+    </form>
+
+    <div class="card stack">
+      <div class="row"><h3>Riwayat tarikan DW / PRECON</h3><span class="spacer"></span><span id="mitraN" class="sub"></span></div>
+      <input id="mitraCari" class="in" placeholder="Cari mitra / stasiun / ODC / ODP" autocomplete="off">
+      <div id="mitraList" class="list"></div>
     </div>
     </div>
   </section>
@@ -1945,7 +2091,7 @@ const S = {token:null, me:null, lokasi:[], absenHariIni:null, absensi:[], lapora
 async function rpc(name, params){
   const {data, error} = await sb.rpc(name, {p_token:S.token, ...params});
   if (error){ if (/Sesi berakhir/.test(error.message)) keluarLokal(); throw error; }
-  const j = {kirim_laporan:'report', kirim_progres:'progres', absen:'absen', kasbon_ajukan:'kasbon', kasbon_batal:'kasbon', ubah_foto_profil:'profil'}[name];
+  const j = {kirim_laporan:'report', kirim_progres:'progres', kirim_mitra:'mitra', absen:'absen', kasbon_ajukan:'kasbon', kasbon_batal:'kasbon', ubah_foto_profil:'profil'}[name];
   if (j) kabar(j);
   return data;
 }
@@ -1971,7 +2117,7 @@ $('#fLogin').addEventListener('submit', e => {
     await mulai();
   });
 });
-function keluarLokal(){ S.token = null; S.me = null; S.prg = null; S.progres = []; ls('st_token', null); location.hash = ''; tampil(); }
+function keluarLokal(){ S.token = null; S.me = null; S.prg = null; S.progres = []; S.mitra = null; S.mitraList = []; ls('st_token', null); location.hash = ''; tampil(); }
 $('#btnLogout').addEventListener('click', () => { const t = S.token; keluarLokal(); if (t) sb.rpc('logout', {p_token:t}).then(() => {}, () => {}); });
 
 /* ---------------- navigasi ---------------- */
@@ -1987,7 +2133,7 @@ function tampil(){
   $('#topSub').textContent = login ? 'Technician App' : (S.me ? S.me.nama : '');
   if (!login && tab === 'akun') muatRingkasan().catch(() => {});
   if (!login && S.me && tab === 'absen') muatAbsensi().catch(() => {});
-  if (!login && S.me && tab === 'report'){ if (punya('IKR')) muatRiwayat().catch(() => {}); if (punya('PROGRES')) muatProgres().catch(() => {}); }
+  if (!login && S.me && tab === 'report'){ if (punya('IKR')) muatRiwayat().catch(() => {}); if (punya('PROGRES')) muatProgres().catch(() => {}); if (punya('MITRA')) muatMitra().catch(() => {}); }
   if (!login && S.me && tab === 'akun' && punya('PROGRES')) muatProgres().catch(() => {});
   if (!login && S.me && tab === 'finance'){ $('#finDot').hidden = true; muatKasbon().catch(() => {}); }
   if (!login && tab === 'absen'){ renderAbsen(); if (S.map) setTimeout(() => { S.map.invalidateSize(); petaUpdate(); }, 60); }
@@ -2000,7 +2146,7 @@ async function mulai(){
     S.me = await rpc('profil_saya', {});
   } catch(e){ toast(pesan(e), 'bad'); return; }
   if (S.me.role !== 'teknisi'){ keluarLokal(); return toast('Akun Boss Ridho dipakai di dashboard.', 'bad'); }
-  isiProfil(); $('#rTek').value = S.me.nama; isiTeam(); $('#repTgl').textContent = fPendek.format(new Date()); $('#prgTgl').textContent = fPendek.format(new Date());
+  isiProfil(); $('#rTek').value = S.me.nama; isiTeam(); $('#repTgl').textContent = fPendek.format(new Date()); $('#prgTgl').textContent = fPendek.format(new Date()); $('#mitraTgl').textContent = fPendek.format(new Date());
   aturJenis();
   tampil();
   try {
@@ -2316,19 +2462,21 @@ function teksProgres(x){
 }
 
 /* ---------------- jenis report (diatur Boss Ridho per akun) ---------------- */
-const punya = j => ((S.me && S.me.pekerjaan) || ['IKR']).includes(j);
+const punya = j => ((S.me && S.me.pekerjaan) || ['IKR']).includes(j === 'MITRA' ? 'IKR' : j);   // tarikan DW / PRECON ikut akun IKR
 function aturJenis(){
-  const dua = punya('IKR') && punya('PROGRES');
-  $('#repJenis').hidden = !dua;
+  const ada = ['IKR', 'PROGRES', 'MITRA'].filter(punya);
+  $('#repJenis').hidden = ada.length < 2;
+  document.querySelectorAll('#repJenis [data-j]').forEach(b => b.hidden = !punya(b.dataset.j));
   $('#akIkrSum').hidden = !punya('IKR'); $('#akPrgSum').hidden = !punya('PROGRES');
   let j = ls('st_rep_jenis');
   if (!punya(j)) j = punya('IKR') ? 'IKR' : 'PROGRES';
   pilihJenis(j);
   if (punya('PROGRES')) prgMulai();
+  if (punya('MITRA')) mitraMulai();
 }
 function pilihJenis(j){
   ls('st_rep_jenis', j);
-  $('#ikrWrap').hidden = j !== 'IKR'; $('#prgWrap').hidden = j !== 'PROGRES';
+  $('#ikrWrap').hidden = j !== 'IKR'; $('#prgWrap').hidden = j !== 'PROGRES'; $('#mitraWrap').hidden = j !== 'MITRA';
   document.querySelectorAll('#repJenis [data-j]').forEach(b => b.setAttribute('aria-pressed', b.dataset.j === j));
 }
 $('#repJenis').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (b){ pilihJenis(b.dataset.j); window.scrollTo(0, 0); } });
@@ -2464,15 +2612,112 @@ $('#prgCari').addEventListener('input', renderProgres);
 $('#prgList').addEventListener('click', e => { const it = e.target.closest('.item'); if (!it) return; const x = S.progres.find(r => r.id === it.dataset.id);
   if (e.target.closest('[data-salin]')) salin(teksProgres(x)); if (e.target.closest('[data-lihat]')) it.classList.toggle('open'); });
 
+/* ---------------- report tarikan kabel DW / PRECON (bagian dari akun IKR) ---------------- */
+S.mitra = null; S.mitraList = []; S.mFoto = {odc:null, odp:null, kabel:null}; S.mSlot = null;
+const EVI = [['odc', 'ODC'], ['odp', 'ODP'], ['kabel', 'Kabel']];
+function renderEvi(){
+  $('#mEvi').innerHTML = EVI.map(([k, l]) => { const f = S.mFoto[k];
+    return `<div class="evi-s" data-k="${k}"><b>Foto ${l}</b><div class="evi-ph${f ? ' ada' : ''}">${f ? `<img src="${f.url}" alt="Foto ${l}"><button type="button" data-hapus aria-label="Hapus foto ${l}">×</button>` : 'Belum ada foto'}</div>
+      <button class="btn" type="button" data-cam>${f ? 'Ulangi' : 'Kamera'}</button><button class="btn" type="button" data-gal>Galeri</button></div>`; }).join('');
+}
+function resetEvi(){ Object.values(S.mFoto).forEach(f => f && URL.revokeObjectURL(f.url)); S.mFoto = {odc:null, odp:null, kabel:null}; renderEvi(); }
+$('#mEvi').addEventListener('click', e => { const sl = e.target.closest('[data-k]'); if (!sl) return; const k = sl.dataset.k;
+  if (e.target.closest('[data-hapus]')){ URL.revokeObjectURL(S.mFoto[k].url); S.mFoto[k] = null; renderEvi(); return; }
+  if (e.target.closest('[data-cam]')){ S.mSlot = k; $('#mFileCam').click(); }
+  if (e.target.closest('[data-gal]')){ S.mSlot = k; $('#mFileGal').click(); } });
+['#mFileCam', '#mFileGal'].forEach(sel => $(sel).addEventListener('change', async e => {
+  const f = e.target.files[0], k = S.mSlot; e.target.value = ''; if (!f || !k) return;
+  try {
+    const img = await bacaGambar(f), r = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+    const W = Math.round(img.naturalWidth*r), H = Math.round(img.naturalHeight*r), cv = $('#cv'), ctx = cv.getContext('2d');
+    cv.width = W; cv.height = H; ctx.drawImage(img, 0, 0, W, H); URL.revokeObjectURL(img.src);
+    const d = new Date(), M = S.mitra || {}, label = {odc:`ODC ${(M.id_odc || '').toUpperCase()}`, odp:`ODP ${(M.id_odp || '').toUpperCase()}`, kabel:`Kabel DW ${M.kabel_dw ? M.kabel_dw + ' m' : ''}`}[k];
+    cap(ctx, W, H, [`Evidence ${label.trim()}${M.nama_mitra ? ' · ' + M.nama_mitra : ''}`, `${S.me.nama} · ${fHari.format(d)} ${fJam.format(d)} WIB`, S.pos ? `${S.pos.lat.toFixed(6)}, ${S.pos.lng.toFixed(6)}` : (M.stasiun || 'Lokasi tidak terbaca')]);
+    const blob = await toBlob(cv, .72);
+    if (S.mFoto[k]) URL.revokeObjectURL(S.mFoto[k].url);
+    S.mFoto[k] = {blob, url:URL.createObjectURL(blob)}; renderEvi();
+  } catch(_){ toast('Foto tidak bisa dibaca. Coba foto lain.', 'bad'); }
+}));
+const MITRA_F = {mNama:'nama_mitra', mStasiun:'stasiun', mOdc:'id_odc', mOdp:'id_odp', mKabel:'kabel_dw'};
+const mitraKey = () => 'st_mitra_draft_' + (S.me ? S.me.username : '');
+const mitraKosong = () => ({nama_mitra:'', stasiun:'', id_odc:'', id_odp:'', kabel_dw:''});
+const fMeter = v => (v == null || v === '') ? '' : Number(v).toLocaleString('id-ID', {maximumFractionDigits:1});
+function teksMitra(x){
+  return ['*Report Tarikan Kabel DW / PRECON*', tglSlash(x.tanggal), `Nama Mitra : ${x.nama_mitra || ''}`, `Nama Stasiun : ${x.stasiun || ''}`, `ID ODC : ${x.id_odc || ''}`,
+    `ID ODP : ${x.id_odp || ''}`, `Panjang Kabel DW : ${fMeter(x.kabel_dw)} m`, `Teknisi : ${x.teknisi || ''}`].join('\n');
+}
+function mitraMulai(){
+  if (S.mitra) return;
+  let d = null; try { d = JSON.parse(ls(mitraKey()) || 'null'); } catch(_){}
+  S.mitra = {...mitraKosong(), ...(d || {})}; mitraTulis(); renderEvi();
+}
+function mitraTulis(){ Object.entries(MITRA_F).forEach(([id, k]) => { $('#' + id).value = S.mitra[k] ?? ''; }); }
+let mitraT;
+$('#fMitra').addEventListener('input', e => { const k = MITRA_F[e.target.id]; if (!k) return; S.mitra[k] = e.target.value;
+  clearTimeout(mitraT); mitraT = setTimeout(() => ls(mitraKey(), JSON.stringify(S.mitra)), 400); });
+function mitraData(){ const M = S.mitra;
+  return {nama_mitra:M.nama_mitra.trim(), stasiun:M.stasiun.trim(), id_odc:M.id_odc.trim().toUpperCase(), id_odp:M.id_odp.trim().toUpperCase(),
+    kabel_dw:angkaAtauNull(M.kabel_dw), tanggal:hariIni(), teknisi:S.me ? S.me.nama : ''}; }
+function mitraCek(x){
+  const salah = [['mNama', x.nama_mitra, 'Nama mitra'], ['mStasiun', x.stasiun, 'Nama stasiun'], ['mOdc', x.id_odc, 'ID ODC'], ['mOdp', x.id_odp, 'ID ODP']].find(f => !f[1]);
+  if (salah){ $('#' + salah[0]).focus(); toast(salah[2] + ' wajib diisi.', 'bad'); return false; }
+  if (x.kabel_dw == null || x.kabel_dw < 0 || x.kabel_dw > 100000){ $('#mKabel').focus(); toast('Panjang kabel DW wajib diisi dengan angka (meter).', 'bad'); return false; }
+  return true;
+}
+
+$('#mitraSalin').addEventListener('click', () => { const x = mitraData(); if (mitraCek(x)) salin(teksMitra(x)); });
+$('#mitraIsi').addEventListener('click', async () => {
+  try { if (!S.mitraList.length) await muatMitra(); } catch(_){}
+  if (!S.mitraList.length) return toast('Belum ada report tarikan sebelumnya.', 'bad');
+  const x = S.mitraList[0];
+  S.mitra = {...mitraKosong(), nama_mitra:x.nama_mitra || '', stasiun:x.stasiun || '', id_odc:x.id_odc || ''}; mitraTulis(); ls(mitraKey(), JSON.stringify(S.mitra));
+  $('#mOdp').focus(); toast('Mitra, stasiun & ODC terisi dari report ' + tglSlash(x.tanggal) + '. Isi ID ODP dan panjang kabel DW.');
+});
+$('#fMitra').addEventListener('submit', e => {
+  e.preventDefault();
+  const x = mitraData(); if (!mitraCek(x)) return;
+  busy($('#btnMitra'), 'Menyimpan…', async () => {
+    try {
+      const btn = $('#btnMitra'), p = {};
+      const ada = EVI.filter(([k]) => S.mFoto[k]);
+      for (let i = 0; i < ada.length; i++){ const [k] = ada[i]; btn.innerHTML = `<span class="spin"></span> Foto ${i + 1}/${ada.length}…`;
+        if (!S.mFoto[k].path) S.mFoto[k].path = await upload('mitra', S.mFoto[k].blob); p[k] = S.mFoto[k].path; }
+      btn.innerHTML = '<span class="spin"></span> Menyimpan…';
+      const r = await rpc('kirim_mitra', {p_nama_mitra:x.nama_mitra, p_stasiun:x.stasiun, p_id_odc:x.id_odc, p_id_odp:x.id_odp, p_kabel_dw:x.kabel_dw,
+        p_foto_odc:p.odc || null, p_foto_odp:p.odp || null, p_foto_kabel:p.kabel || null});
+      S.mitra = {...mitraKosong(), nama_mitra:x.nama_mitra, stasiun:x.stasiun, id_odc:x.id_odc}; mitraTulis(); ls(mitraKey(), null); resetEvi();
+      toast('REPORT TARIKAN DW / PRECON BERHASIL DISIMPAN. Ketuk Salin di riwayat untuk WhatsApp.');
+      if (r && r.id){ S.mitraList = [r, ...S.mitraList.filter(z => z.id !== r.id)]; renderMitra(); }
+      muatMitra().catch(() => {});
+    } catch(err){ toast(pesan(err), 'bad'); }
+  });
+});
+const eviLihat = x => EVI.some(([k]) => x['foto_' + k]) ? `<div class="evi-v">${EVI.map(([k, l]) => x['foto_' + k]
+  ? `<a href="${esc(fotoUrl(x['foto_' + k]))}" target="_blank" rel="noopener"><img src="${esc(fotoUrl(x['foto_' + k]))}" alt="Foto ${l}" loading="lazy">Foto ${l}</a>` : '<span></span>').join('')}</div>` : '';
+async function muatMitra(){ S.mitraList = (await rpc('mitra_saya', {})) || []; renderMitra(); }
+function renderMitra(){
+  const q = $('#mitraCari').value.trim().toLowerCase();
+  const rows = q ? S.mitraList.filter(x => `${x.nama_mitra} ${x.stasiun} ${x.id_odc} ${x.id_odp}`.toLowerCase().includes(q)) : S.mitraList;
+  $('#mitraN').textContent = `${rows.length} report`;
+  $('#mitraList').innerHTML = rows.length ? rows.map(x => `<div class="item" data-id="${x.id}">
+      <div style="min-width:0"><b>${esc(x.nama_mitra)}</b> <span class="sub">${esc(x.stasiun)}</span><br>
+      <small class="mono">${esc(x.id_odc)} · ${esc(x.id_odp)} · DW ${esc(fMeter(x.kabel_dw))} m</small><br><small>${esc(fWaktu.format(new Date(x.waktu)))}</small></div>
+      <div class="row" style="flex-wrap:nowrap"><button class="btn sm ghost" type="button" data-lihat>Detail</button><button class="btn sm" type="button" data-salin>Salin</button></div>
+      <div class="prg-pre">${esc(teksMitra(x))}</div>${eviLihat(x)}</div>`).join('') : `<p class="empty">${q ? 'Tidak ada report yang cocok.' : 'Belum ada report tarikan DW / PRECON.'}</p>`;
+}
+$('#mitraCari').addEventListener('input', renderMitra);
+$('#mitraList').addEventListener('click', e => { const it = e.target.closest('.item'); if (!it) return; const x = S.mitraList.find(r => r.id === it.dataset.id); if (!x) return;
+  if (e.target.closest('[data-salin]')) salin(teksMitra(x)); if (e.target.closest('[data-lihat]')) it.classList.toggle('open'); });
+
 /* ---------------- tarik ke bawah untuk refresh + info versi ---------------- */
 function amanReload(){
-  if (!$('#camModal').hidden || S.selfie || (S.fotos && S.fotos.length)) return false;
-  return !['#rNamaPel','#rIdPel','#rSn','#rOdc','#rOdp','#rPort','#kNom','#kKep'].some(q => $(q) && $(q).value.trim());
+  if (!$('#camModal').hidden || S.selfie || (S.fotos && S.fotos.length) || (S.mFoto && Object.values(S.mFoto).some(Boolean))) return false;
+  return !['#rNamaPel','#rIdPel','#rSn','#rOdc','#rOdp','#rPort','#kNom','#kKep','#mNama','#mStasiun','#mOdc','#mOdp','#mKabel'].some(q => $(q) && $(q).value.trim());
 }
 window.__amanReload = () => amanReload() && !(document.activeElement && document.activeElement.matches('input,textarea,select'));
 async function segarPenuh(){
-  if (!S.token || amanReload()){ location.reload(); return new Promise(() => {}); }   // ambil versi aplikasi & data terbaru
-  await Promise.allSettled([muatAbsensi(), punya('IKR') ? muatRiwayat() : 0, punya('PROGRES') ? muatProgres() : 0, muatRingkasan(), muatKasbon()]);
+  if (!S.token || amanReload()){ (window.__reloadBaru || (() => location.reload()))(); return new Promise(() => {}); }   // ambil versi aplikasi & data terbaru
+  await Promise.allSettled([muatAbsensi(), punya('IKR') ? muatRiwayat() : 0, punya('PROGRES') ? muatProgres() : 0, punya('MITRA') ? muatMitra() : 0, muatRingkasan(), muatKasbon()]);
   toast('Data diperbarui. Form yang sedang diisi tidak dihapus.');
 }
 (() => {
@@ -2616,6 +2861,8 @@ document.querySelectorAll('input[type="password"]').forEach(inp => {
   var LIB = {"supabase": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js", "leaflet": "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", "chart": "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"};
   var cap = window.Capacitor;
   var native = !!(cap && (typeof cap.isNativePlatform === 'function' ? cap.isNativePlatform() : true));
+  // muat ulang dengan alamat baru supaya HP tidak memakai halaman lama dari cache
+  window.__reloadBaru = function(){ try { var u = new URL(location.href); u.searchParams.set('v', Date.now()); location.replace(u.toString()); } catch(_){ location.reload(); } };
   var mode = window.__MODE || ((native || new URLSearchParams(location.search).get('app') === 'teknisi') ? 'app' : 'dash');
   document.title = mode === 'app' ? 'STARLITE Technician' : 'STARLITE Super Admin';
   function muat(src){
@@ -2646,12 +2893,12 @@ document.querySelectorAll('input[type="password"]').forEach(inp => {
       fetch(location.pathname + '?cek=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
         var m = t.match(/name="starlite-build" content="(\d+)"/);
         if (!m || !kini || m[1] === kini || banner) return;
-        if (window.__amanReload && window.__amanReload()) { location.reload(); return; }   // tidak ada isian yang belum dikirim -> langsung pakai versi baru
+        if (window.__amanReload && window.__amanReload()) { window.__reloadBaru(); return; }   // tidak ada isian yang belum dikirim -> langsung pakai versi baru
         banner = document.createElement('div');
         banner.setAttribute('role', 'status');
         banner.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);width:max-content;top:calc(12px + env(safe-area-inset-top,0px));z-index:2000;background:#0B1B3F;color:#fff;border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 14px/1.4 system-ui,sans-serif;max-width:calc(100% - 24px)';
         banner.innerHTML = '<span>Versi baru aplikasi tersedia</span><button type="button" style="border:0;border-radius:10px;background:#2F6BFF;color:#fff;font:inherit;font-weight:800;padding:8px 14px;cursor:pointer">Perbarui</button>';
-        banner.querySelector('button').onclick = function(){ location.reload(); };
+        banner.querySelector('button').onclick = function(){ window.__reloadBaru(); };
         document.body.appendChild(banner);
       }).catch(function(){});
     }
