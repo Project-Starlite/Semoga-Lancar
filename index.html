@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1B3F">
-<meta name="starlite-build" content="20261214182433">
+<meta name="starlite-build" content="20261216180539">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%230B1B3F%27/%3E%3Crect%20x%3D%278%27%20y%3D%278%27%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2712%27%20fill%3D%27%232F6BFF%27/%3E%3Cpath%20d%3D%27M32%2014l4.8%2011.6L48%2030l-11.2%204.4L32%2046l-4.8-11.6L16%2030l11.2-4.4z%27%20fill%3D%27%23fff%27/%3E%3C/svg%3E">
-<title>STARLITE Technician App</title>
+<title>Arka Wijaya Infrastruktur</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 50 50' aria-hidden='true'%3E%3Crect x='0' y='7' width='41' height='41' rx='11' fill='%230C2340'/%3E%3Ctext x='20.5' y='35.6' text-anchor='middle' font-family=''Plus Jakarta Sans',system-ui,sans-serif' font-size='19' font-weight='800' letter-spacing='-1' fill='%23FFFFFF'%3EAW%3C/text%3E%3Ccircle cx='39' cy='9' r='2.7' fill='%2314B8A6'/%3E%3Cpath d='M39 3.4a5.6 5.6 0 0 1 5.6 5.6M39-.6a9.6 9.6 0 0 1 9.6 9.6' fill='none' stroke='%2314B8A6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -20,12 +21,12 @@
 window.APP_CONFIG = {
   SUPABASE_URL: 'https://zreljpnprlpqucwtwyli.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_85gM-ozYBU_79syYBPjsgQ_w7zw7HOl',
-  NAMA_TIM: 'Project Starlite'
+  NAMA_TIM: 'Arka Wijaya Infrastruktur'
 };
 </script>
 </head>
 <body>
-<div id="boot" class="boot"><div><i></i><b>STARLITE</b>Memuat aplikasi…</div></div>
+<div id="boot" class="boot"><div><i></i><b>ARKA WIJAYA</b>Memuat aplikasi…</div></div>
 
 <!-- ===================== DASHBOARD SUPER ADMIN ===================== -->
 <template id="tpl-dash"><style>
@@ -312,11 +313,112 @@ td.wrapcell{white-space:normal;min-width:220px;max-width:360px}
 .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;border-radius:9px}
 .eye:hover{color:var(--ink)} .eye:focus-visible{outline:2px solid var(--electric)}
 .eye svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== Tema Arka Wijaya Infrastruktur: rata, tenang, tanpa gradasi & glow ===== */
+:root{
+  --navy:#0C2340; --navy-2:#132F55; --navy-3:#1B3B68; --on-navy:#D5DEEA; --navy-muted:#8796AD;
+  --electric:#0F766E; --electric-2:#115E59; --e-soft:#E3F2F0; --teal:#14B8A6;
+  --bg:#F3F5F7; --surface:#FFFFFF; --sunk:#F6F7F9; --ink:#14202E; --muted:#5D6877; --line:#E1E5EA;
+  --violet:#2D5B9A; --violet-bg:#E7EEF7; --c1:#1F3B5C; --c2:#14B8A6;
+  --shadow:none;
+}
+@media (prefers-color-scheme:dark){:root{
+  --navy:#07152A; --navy-2:#0E2140; --navy-3:#163158; --on-navy:#D5DEEA; --navy-muted:#7E8DA6;
+  --electric:#2DD4BF; --electric-2:#5EEAD4; --e-soft:#0E2E2C;
+  --bg:#0A111C; --surface:#111A27; --sunk:#0D1520; --ink:#E4E9F0; --muted:#94A0B2; --line:#1F2A3A;
+  --violet:#8DB3E8; --violet-bg:#16263D; --c1:#7FA3CF; --c2:#2DD4BF;
+}}
+.awname b{display:block;font-size:15px;font-weight:800;letter-spacing:.04em;color:#fff;line-height:1.15}
+.awname small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.34em;color:var(--teal);margin-top:3px}
+svg.aw{flex:none;display:block}
+.side{background:var(--navy);gap:22px}
+.brand{padding:2px 8px 6px;gap:12px}
+.navlbl{font-size:10.5px;letter-spacing:.12em;margin:10px 0 2px}
+.nav a{opacity:1;color:var(--navy-muted);border-radius:8px;padding:9px 11px;font-weight:600;position:relative}
+.nav a:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav a[aria-current="page"]{background:rgba(255,255,255,.08);color:#fff;box-shadow:none}
+.nav a[aria-current="page"]::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--teal)}
+.nav a[aria-current="page"] svg{color:var(--teal)}
+.nav .nbadge,.nav a[aria-current="page"] .nbadge{background:var(--teal);color:#06302C}
+.pagehead{align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.pagehead h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.pagehead .live{color:var(--muted)}
+.live i{background:var(--teal);box-shadow:none}
+.acct{position:relative}
+.acct-btn{display:flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 8px 3px 3px;cursor:pointer;color:var(--muted)}
+.acct-btn:hover{background:var(--sunk)}
+.acct-btn:focus-visible{outline:2px solid var(--electric);outline-offset:2px}
+.acct-btn .ic{width:16px;height:16px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--e-soft);color:var(--electric-2);display:grid;place-items:center;font-weight:800;font-size:12.5px;flex:none}
+.av-lg{width:40px;height:40px;font-size:14px}
+.acct-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:900;width:250px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(12,35,64,.14);padding:6px;display:grid}
+.acct-menu .who{display:flex;gap:11px;align-items:center;padding:10px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.acct-menu .who b{display:block;color:var(--ink);font-size:14px}
+.acct-menu .who small{color:var(--muted);font-size:12.5px}
+.acct-menu a,.acct-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;background:none;border-radius:8px;color:var(--ink);font-weight:600;font-size:13.5px;text-decoration:none;cursor:pointer;text-align:left}
+.acct-menu a:hover,.acct-menu button:hover{background:var(--sunk)}
+.acct-menu .ic{color:var(--muted)}
+.acct-menu .out,.acct-menu .out .ic{color:var(--bad)}
+.acct-menu .who .av{border-radius:50%;background:var(--e-soft);color:var(--electric-2);width:40px;height:40px}
+@media (max-width:980px){.acct-menu .who{display:flex!important}.pagehead{flex-wrap:nowrap;align-items:flex-start}.pagehead > div:first-child{min-width:0}.pagehead #upd{display:none}.acct-menu{width:min(250px,calc(100vw - 32px))}}
+.gate-art{background:var(--navy)}
+.gate-art::before,.gate-art::after{display:none}
+.gate-art h1{font-weight:700;font-size:34px}
+.card,.kpi,.pv{border-radius:12px;box-shadow:none}
+.card h2{font-size:14.5px;font-weight:700}
+.btn{border-radius:8px;font-weight:600}
+.btn.pri{background:var(--navy);border-color:var(--navy)}
+.btn.pri:hover{background:var(--navy-2)}
+.in{border-radius:8px;background:var(--surface)}
+.in:focus{outline:2px solid var(--electric);outline-offset:-1px}
+.pill{font-weight:600;border-radius:6px}
+th{letter-spacing:.04em;font-weight:600}
+.tablewrap{border-radius:10px}
+.hero-d{background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:none;border-radius:12px;padding:22px 24px}
+.hero-d::after{display:none}
+.hero-d .hi{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:600;font-size:13px}
+.hero-d h2{font-size:22px;font-weight:700;margin:2px 0}
+.hero-d p{color:var(--muted)}
+.hero-d .clk{font-size:30px;font-weight:600;margin-top:12px;color:var(--ink)}
+.hero-d .clk small{color:var(--muted);font-size:13px}
+.qa a{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px;font-weight:600;backdrop-filter:none}
+.qa a:hover{background:var(--sunk)}
+.qa a b{background:var(--teal);color:#06302C}
+.ring{width:136px;height:136px}
+.ring svg circle:first-child{stroke:var(--sunk)}
+.ring svg circle + circle{stroke:var(--teal)}
+.ring .c b{font-size:28px;color:var(--ink)}
+.ring .c small{color:var(--muted)}
+.kpis{gap:14px}
+.kpi{padding:16px 18px;gap:10px;align-content:start;border-bottom:1px solid var(--line)!important}
+.kpi:hover{transform:none}
+.kpi .kic{width:30px;height:30px;border-radius:8px;background:var(--sunk)!important;color:var(--muted)!important}
+.kpi .kic svg{width:17px;height:17px}
+.kpi .lbl{font-weight:600;color:var(--muted)}
+.kpi b{font-family:var(--font);font-weight:700;font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi b.rp{font-size:clamp(20px,1.7vw,25px)}
+.kpi .spark{color:var(--c2)!important;height:30px}
+.kpi .spark path:first-of-type{display:none}
+.kpi .foot b{font-family:var(--font);font-size:inherit;font-weight:700;color:var(--ink);letter-spacing:0}
+.pv .tr i,.pbar .tr i,.lbr .tr i,.pv.done .tr i{background:var(--c2)}
+.pv .v{font-family:var(--font);font-weight:700}
+.lbr .rk,.lbr:nth-child(n) .rk{color:var(--muted)}
+.lbr .tr{height:6px}
+.ico.abs,.ico.rep,.ico.kas{background:var(--sunk);color:var(--muted)}
+.avchip{background:var(--sunk);color:var(--ink);font-weight:600}
+.g3{align-items:start}
+.chip{background:var(--sunk);color:var(--ink)}
+.modal{background:rgba(12,35,64,.45)}
+@media (max-width:980px){
+  .side{gap:10px}
+  .awname small{letter-spacing:.24em}
+  .pagehead .live{display:none}
+}
 </style>
 <!-- ============ LOGIN BOSS RIDHO ============ -->
 <div id="gate" class="gate" hidden>
   <div class="gate-art">
-    <div class="brand" style="padding:0"><div class="mark" style="width:48px;height:48px;border-radius:14px"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/></svg></div><div><b>STARLITE</b><small>Technician App</small></div></div>
+    <div class="brand" style="padding:0"><svg class="aw" width="52" height="52" viewBox="-1 -1 50 50" aria-hidden="true"><rect x="0" y="7" width="41" height="41" rx="11" fill="#FFFFFF"/><text x="20.5" y="35.6" text-anchor="middle" font-family="'Plus Jakarta Sans',system-ui,sans-serif" font-size="19" font-weight="800" letter-spacing="-1" fill="#0C2340">AW</text><circle cx="39" cy="9" r="2.7" fill="#14B8A6"/><path d="M39 3.4a5.6 5.6 0 0 1 5.6 5.6M39-.6a9.6 9.6 0 0 1 9.6 9.6" fill="none" stroke="#14B8A6" stroke-width="2.6" stroke-linecap="round"/></svg><div class="awname"><b>ARKA WIJAYA</b><small>INFRASTRUKTUR</small></div></div>
     <div>
       <h1>Pusat monitoring teknisi lapangan</h1>
       <p>Absensi selfie &amp; GPS, report pelanggan, dan akun teknisi dalam satu dashboard.</p>
@@ -337,7 +439,7 @@ td.wrapcell{white-space:normal;min-width:220px;max-width:360px}
 <!-- ============ DASHBOARD ============ -->
 <div id="shell" class="shell" hidden>
 <aside class="side">
-  <div class="brand"><div class="mark"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/></svg></div><div><b>STARLITE</b><small>Boss Ridho</small></div></div>
+  <div class="brand"><svg class="aw" width="40" height="40" viewBox="-1 -1 50 50" aria-hidden="true"><rect x="0" y="7" width="41" height="41" rx="11" fill="#FFFFFF"/><text x="20.5" y="35.6" text-anchor="middle" font-family="'Plus Jakarta Sans',system-ui,sans-serif" font-size="19" font-weight="800" letter-spacing="-1" fill="#0C2340">AW</text><circle cx="39" cy="9" r="2.7" fill="#14B8A6"/><path d="M39 3.4a5.6 5.6 0 0 1 5.6 5.6M39-.6a9.6 9.6 0 0 1 9.6 9.6" fill="none" stroke="#14B8A6" stroke-width="2.6" stroke-linecap="round"/></svg><div class="awname"><b>ARKA WIJAYA</b><small>INFRASTRUKTUR</small></div></div>
   <nav id="nav" class="nav">
     <div class="navlbl">Monitoring</div>
     <a href="#ringkasan"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
@@ -351,17 +453,20 @@ td.wrapcell{white-space:normal;min-width:220px;max-width:360px}
     <a href="#akun"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-3-5.5"/></svg>Akun teknisi</a>
     <a href="#tambah"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>Tambah akun</a>
   </nav>
-  <div class="side-foot">
-    <div class="who"><div class="av" id="admAv">S</div><div><b id="admNama">Boss Ridho</b><small id="admUser"></small></div></div>
-    <span class="live"><i></i><span id="liveTxt">Otomatis diperbarui</span></span>
-    <button id="btnPw" class="btn sm" type="button">Ganti password</button>
-    <a class="btn sm" href="?app=teknisi" target="_blank" rel="noopener">Aplikasi teknisi</a>
-    <button id="btnOut" class="btn sm" type="button">Keluar</button>
-  </div>
 </aside>
 
 <main>
-  <div class="pagehead"><div><h1 id="pgTitle">Dashboard</h1><p id="pgSub" class="sub"></p></div><span class="spacer"></span><span id="upd" class="sub"></span></div>
+  <div class="pagehead"><div><h1 id="pgTitle">Dashboard</h1><p id="pgSub" class="sub"></p></div><span class="spacer"></span>
+    <span class="live"><i></i><span id="liveTxt">Otomatis diperbarui</span></span><span id="upd" class="sub"></span>
+    <div class="acct">
+      <button id="acctBtn" class="acct-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="acctMenu" aria-label="Menu akun"><span class="av" id="admAv">B</span><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div id="acctMenu" class="acct-menu" role="menu" hidden>
+        <div class="who"><span class="av av-lg" id="admAv2">B</span><div><b id="admNama">Boss Ridho</b><small id="admUser"></small></div></div>
+        <button id="btnPw" type="button" role="menuitem"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Ganti password</button>
+        <a href="?app=teknisi" target="_blank" rel="noopener" role="menuitem"><svg class="ic" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18h2"/></svg>Aplikasi teknisi</a>
+        <button id="btnOut" type="button" role="menuitem" class="out"><svg class="ic" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>Keluar</button>
+      </div>
+    </div></div>
   <div class="wrap">
 
   <!-- RINGKASAN -->
@@ -611,12 +716,18 @@ function keluar(diam){
   if (S.token && !diam) sb.rpc('logout', {p_token:S.token}).then(() => {}, () => {});
   S.token = null; ls('adm_token', null); $('#shell').hidden = true; $('#gate').hidden = false; clearInterval(S.timer);
 }
-$('#btnOut').addEventListener('click', () => keluar(false));
+$('#btnOut').addEventListener('click', () => { tutupAkun(); keluar(false); });
+/* menu akun di kanan atas */
+function tutupAkun(){ $('#acctMenu').hidden = true; $('#acctBtn').setAttribute('aria-expanded', 'false'); }
+$('#acctBtn').addEventListener('click', e => { e.stopPropagation(); const buka = $('#acctMenu').hidden; $('#acctMenu').hidden = !buka; $('#acctBtn').setAttribute('aria-expanded', String(buka)); });
+document.addEventListener('click', e => { if (!e.target.closest('.acct')) tutupAkun(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') tutupAkun(); });
+$('#acctMenu').addEventListener('click', e => { if (e.target.closest('a,button')) setTimeout(tutupAkun, 0); });
 async function masuk(){
   S.me = await rpc('profil_saya', {});
   if (S.me.role !== 'superadmin'){ keluar(true); return toast('Dashboard khusus Boss Ridho.', 'bad'); }
   $('#gate').hidden = true; $('#shell').hidden = false;
-  $('#admNama').textContent = S.me.nama; $('#admUser').textContent = '@' + S.me.username; $('#admAv').textContent = S.me.nama[0].toUpperCase();
+  $('#admNama').textContent = S.me.nama; $('#admUser').textContent = '@' + S.me.username; $('#admAv').textContent = $('#admAv2').textContent = inisial(S.me.nama);
   $('#hNama').textContent = S.me.nama;
   const t = hariIni(); $('#aDari').value = t; $('#aSampai').value = t; $('#rDari').value = geser(t, -6); $('#rSampai').value = t; $('#gDari').value = geser(t, -6); $('#gSampai').value = t; $('#xDari').value = geser(t, -6); $('#xSampai').value = t;
   try { const l = await sb.from('lokasi').select('*').order('nama'); S.lokasi = l.data || []; } catch(_){}
@@ -761,11 +872,11 @@ $('#kasWait').addEventListener('click', e => { const r = e.target.closest('[data
 const jamDari = iso => fJam.format(new Date(iso));
 function grafik(){
   if (!window.Chart) return;
-  const s = S.stat, ink = css('--muted'), grid = css('--line'), el = css('--electric'), ok = css('--ok'), v = css('--violet');
+  const s = S.stat, ink = css('--muted'), grid = css('--line'), el = css('--c1'), ok = css('--c2'), v = css('--violet');
   Chart.defaults.font.family = css('--font'); Chart.defaults.color = ink;
   const H = s.harian;
   const d1 = {labels:H.map(h => fPendek.format(new Date(h.tanggal + 'T00:00:00Z'))),
-    datasets:[{type:'bar', label:'Report', data:H.map(h => h.report), backgroundColor:el, borderRadius:6, maxBarThickness:26, order:2},
+    datasets:[{type:'bar', label:'Report', data:H.map(h => h.report), backgroundColor:el, borderRadius:3, maxBarThickness:22, order:2},
               {type:'line', label:'Absensi', data:H.map(h => h.absen), borderColor:ok, backgroundColor:ok, tension:.35, pointRadius:3, pointHoverRadius:6, borderWidth:2.5, order:1}]};
   const opt = {responsive:true, maintainAspectRatio:false, interaction:{mode:'index', intersect:false},
     plugins:{legend:{position:'top', align:'end', labels:{usePointStyle:true, boxWidth:8}}, tooltip:{padding:10}},
@@ -937,7 +1048,7 @@ $('#rPdf').addEventListener('click', async e => {
     await muatScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
     await muatScript('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js');
     const doc = new window.jspdf.jsPDF({orientation:'landscape', unit:'pt', format:'a4'});
-    doc.setFontSize(14); doc.text('STARLITE — Report Teknisi', 40, 40);
+    doc.setFontSize(14); doc.text('ARKA WIJAYA INFRASTRUKTUR — Report Teknisi', 40, 40);
     doc.setFontSize(9); doc.text(`Periode ${$('#rDari').value} s/d ${$('#rSampai').value} · ${rows.length} report · total kabel ${fmtM(rows.reduce((t, x) => t + Number(x.panjang_kabel || 0), 0))} m`, 40, 56);
     doc.autoTable({head:[KOLOM_REP], body:rows.map(barisRep), startY:68, styles:{fontSize:7.5, cellPadding:4}, headStyles:{fillColor:[11,27,63]}, alternateRowStyles:{fillColor:[241,244,250]}});
     doc.save(`report-teknisi_${$('#rDari').value}_${$('#rSampai').value}.pdf`);
@@ -1747,8 +1858,8 @@ html,body{overscroll-behavior-y:contain}
 </style>
 <header class="top">
   <div class="top-in">
-    <div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/></svg></div>
-    <div><h1>STARLITE</h1><small id="topSub">Technician App</small></div>
+    <svg class="aw" width="40" height="40" viewBox="-1 -1 50 50" aria-hidden="true"><rect x="0" y="7" width="41" height="41" rx="11" fill="#FFFFFF"/><text x="20.5" y="35.6" text-anchor="middle" font-family="'Plus Jakarta Sans',system-ui,sans-serif" font-size="19" font-weight="800" letter-spacing="-1" fill="#0C2340">AW</text><circle cx="39" cy="9" r="2.7" fill="#14B8A6"/><path d="M39 3.4a5.6 5.6 0 0 1 5.6 5.6M39-.6a9.6 9.6 0 0 1 9.6 9.6" fill="none" stroke="#14B8A6" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <div><h1>ARKA WIJAYA</h1><small id="topSub">Infrastruktur</small></div>
     <div class="clock"><span id="clk">--:--</span><small id="clkD"></small></div>
   </div>
 </header>
@@ -1758,8 +1869,8 @@ html,body{overscroll-behavior-y:contain}
   <section id="vLogin" class="view login-wrap" hidden>
     <div class="login">
       <div class="brandbig">
-        <div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/></svg></div>
-        <b>STARLITE TECHNICIAN APP</b>
+        <svg class="aw" width="64" height="64" viewBox="-1 -1 50 50" aria-hidden="true"><rect x="0" y="7" width="41" height="41" rx="11" fill="#0C2340"/><text x="20.5" y="35.6" text-anchor="middle" font-family="'Plus Jakarta Sans',system-ui,sans-serif" font-size="19" font-weight="800" letter-spacing="-1" fill="#FFFFFF">AW</text><circle cx="39" cy="9" r="2.7" fill="#14B8A6"/><path d="M39 3.4a5.6 5.6 0 0 1 5.6 5.6M39-.6a9.6 9.6 0 0 1 9.6 9.6" fill="none" stroke="#14B8A6" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <b>ARKA WIJAYA INFRASTRUKTUR</b>
         <p class="sub">Masuk dengan username dan password dari Boss Ridho.</p>
       </div>
       <form id="fLogin" class="card stack">
@@ -2130,7 +2241,7 @@ function tampil(){
   $('#vLogin').hidden = !login; $('#bnav').hidden = login;
   Object.entries(TABS).forEach(([k, id]) => $('#' + id).hidden = login || k !== tab);
   document.querySelectorAll('#bnav [data-tab]').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  $('#topSub').textContent = login ? 'Technician App' : (S.me ? S.me.nama : '');
+  $('#topSub').textContent = login ? 'Infrastruktur' : (S.me ? S.me.nama : '');
   if (!login && tab === 'akun') muatRingkasan().catch(() => {});
   if (!login && S.me && tab === 'absen') muatAbsensi().catch(() => {});
   if (!login && S.me && tab === 'report'){ if (punya('IKR')) muatRiwayat().catch(() => {}); if (punya('PROGRES')) muatProgres().catch(() => {}); if (punya('MITRA')) muatMitra().catch(() => {}); }
@@ -2864,7 +2975,7 @@ document.querySelectorAll('input[type="password"]').forEach(inp => {
   // muat ulang dengan alamat baru supaya HP tidak memakai halaman lama dari cache
   window.__reloadBaru = function(){ try { var u = new URL(location.href); u.searchParams.set('v', Date.now()); location.replace(u.toString()); } catch(_){ location.reload(); } };
   var mode = window.__MODE || ((native || new URLSearchParams(location.search).get('app') === 'teknisi') ? 'app' : 'dash');
-  document.title = mode === 'app' ? 'STARLITE Technician' : 'STARLITE Super Admin';
+  document.title = mode === 'app' ? 'Arka Wijaya · Aplikasi Teknisi' : 'Arka Wijaya · Dashboard';
   function muat(src){
     return new Promise(function(ok, no){
       var s = document.createElement('script'); s.src = src; s.onload = ok;
