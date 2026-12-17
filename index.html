@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1B3F">
-<meta name="starlite-build" content="20261217150000">
+<meta name="starlite-build" content="20261217170000">
 <title>Arka Wijaya Infrastruktur</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 50 50'%3E%3Crect x='0.6' y='7.6' width='39.8' height='39.8' rx='10.5' fill='%23FFFFFF' stroke='%23D5DCE6' stroke-width='1.2'/%3E%3Ctext x='20.5' y='35.2' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='19' font-weight='800' letter-spacing='-1' fill='%230C2340'%3EAW%3C/text%3E%3Ccircle cx='39' cy='9' r='2.7' fill='%2314B8A6'/%3E%3Cpath d='M39 3.4a5.6 5.6 0 0 1 5.6 5.6M39-.6a9.6 9.6 0 0 1 9.6 9.6' fill='none' stroke='%2314B8A6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -963,7 +963,8 @@ function editAbsensi(a){
 }
 $('#aXls').addEventListener('click', () => excel(`absensi-teknisi_${$('#aDari').value}_${$('#aSampai').value}.xlsx`, 'Absensi',
   ['Nama Teknisi','Username','Tanggal','Jam','Lokasi GPS','Latitude','Longitude','Akurasi (m)','Area Terdekat','Jarak (m)','Status','Foto Selfie'],
-  absFilter().map(a => [a.teknisi, a.username, a.tanggal, String(a.jam).slice(0, 8), a.alamat || '', a.lat, a.lng, Math.round(a.akurasi || 0), a.lokasi_nama || '', a.jarak ?? '', 'SUDAH ABSEN', fotoUrl(a.foto_path)])));
+  absFilter().map(a => [a.teknisi, a.username, a.tanggal, String(a.jam).slice(0, 8), a.alamat || '', a.lat, a.lng, Math.round(a.akurasi || 0), a.lokasi_nama || '', a.jarak ?? '', 'SUDAH ABSEN', FOTO(a.foto_path)]),
+  {judul:'Monitoring Absensi Teknisi', periode:`Periode ${$('#aDari').value} s/d ${$('#aSampai').value}`}));
 
 /* ================= REPORT ================= */
 function teksReport(x){
@@ -1050,7 +1051,13 @@ function editReport(x){
 }
 const KOLOM_REP = ['Tanggal Report','Jam','Nama Pelanggan','ID Pelanggan','SN ONT','ODC','ODP','PORT','PANJANG KABEL (m)','TEKNISI','STASIUN','NAMA TEAM'];
 const barisRep = x => [x.tanggal, fJamD.format(new Date(x.waktu)), x.nama_pelanggan, x.id_pelanggan, x.sn_ont, x.odc, x.odp, x.port, Number(x.panjang_kabel), x.teknisi, x.stasiun, x.nama_team || ''];
-$('#rXls').addEventListener('click', () => excel(`report-teknisi_${$('#rDari').value}_${$('#rSampai').value}.xlsx`, 'Report', KOLOM_REP, repFilter().map(barisRep)));
+$('#rXls').addEventListener('click', () => {
+  const rows = repFilter(), nf = Math.max(0, ...rows.map(x => (x.foto_paths || []).length));
+  excel(`report-teknisi_${$('#rDari').value}_${$('#rSampai').value}.xlsx`, 'Report IKR',
+    [...KOLOM_REP, ...Array.from({length:nf}, (_, i) => 'Foto ' + (i + 1))],
+    rows.map(x => [...barisRep(x), ...fotoKolom(x.foto_paths || [], nf)]),
+    {judul:'Monitoring Report IKR', periode:`Periode ${$('#rDari').value} s/d ${$('#rSampai').value}`});
+});
 $('#rPdf').addEventListener('click', async e => {
   const rows = repFilter(); if (!rows.length) return toast('Tidak ada data untuk diekspor.', 'bad');
   const b = e.currentTarget; b.disabled = true;
@@ -1065,15 +1072,104 @@ $('#rPdf').addEventListener('click', async e => {
     toast('PDF diunduh.');
   } catch(x){ err(x); } finally { b.disabled = false; }
 });
-async function excel(nama, sheet, head, rows){
+/* ---- Export Excel rapi + foto tertanam (ExcelJS) ----
+   sel berisi FOTO(path) akan diisi gambar asli (bukan link). */
+const FOTO = p => ({__foto:p || ''});
+const fotoKolom = (arr, n) => Array.from({length:n}, (_, i) => FOTO(arr[i]));
+const KANTOR_XLS = 'ARKA WIJAYA INFRASTRUKTUR';
+async function fotoKecil(url, maks = 360){
+  const r = await fetch(url, {cache:'force-cache'}); if (!r.ok) throw new Error('HTTP ' + r.status);
+  const bmp = await createImageBitmap(await r.blob());
+  const k = Math.min(1, maks / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+  const b64 = c.toDataURL('image/jpeg', .82).split(',')[1];
+  return {b64, w:c.width, h:c.height};
+}
+async function excel(nama, sheet, head, rows, opsi = {}){
   if (!rows.length) return toast('Tidak ada data untuk diekspor.', 'bad');
   try {
-    await muatScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
-    const ws = XLSX.utils.aoa_to_sheet([head, ...rows]);
-    ws['!cols'] = head.map((h, i) => ({wch:Math.min(48, Math.max(h.length, ...rows.map(r => String(r[i] ?? '').length)) + 2)}));
-    ws['!autofilter'] = {ref:XLSX.utils.encode_range({s:{r:0, c:0}, e:{r:rows.length, c:head.length - 1}})};
-    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, sheet); XLSX.writeFile(wb, nama);
-    toast('File Excel diunduh.');
+    toast('Menyiapkan file Excel…');
+    await muatScript('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js');
+    const NAVY = 'FF0C2340', TEAL = 'FF14B8A6', GARIS = 'FFD5DCE6', ZEBRA = 'FFF4F7FA';
+    const fotoCol = head.map((_, i) => rows.some(r => r[i] && typeof r[i] === 'object' && '__foto' in r[i]));
+    const adaFoto = fotoCol.some(Boolean);
+    const FW = 132, FH = 99;                          // kotak foto (px)
+    const wb = new ExcelJS.Workbook(); wb.creator = KANTOR_XLS; wb.created = new Date();
+    const ws = wb.addWorksheet(sheet.slice(0, 31), {views:[{state:'frozen', ySplit:5, showGridLines:false}],
+      pageSetup:{orientation:'landscape', paperSize:9, fitToPage:true, fitToWidth:1, fitToHeight:0, margins:{left:.3, right:.3, top:.4, bottom:.4, header:.2, footer:.2}}});
+    const n = head.length, akhir = ws.getColumn(n).letter;
+    // judul
+    ws.mergeCells(`A1:${akhir}1`); ws.mergeCells(`A2:${akhir}2`); ws.mergeCells(`A3:${akhir}3`);
+    Object.assign(ws.getCell('A1'), {value:KANTOR_XLS}); ws.getCell('A1').font = {bold:true, size:15, color:{argb:NAVY}};
+    Object.assign(ws.getCell('A2'), {value:opsi.judul || sheet}); ws.getCell('A2').font = {bold:true, size:12, color:{argb:'FF0F766E'}};
+    ws.getCell('A3').value = [opsi.periode, `${rows.length} data`, 'Diekspor ' + new Date().toLocaleString('id-ID', {dateStyle:'medium', timeStyle:'short'})].filter(Boolean).join('   ·   ');
+    ws.getCell('A3').font = {size:9.5, color:{argb:'FF5B6B7F'}};
+    ws.getRow(1).height = 24; ws.getRow(2).height = 18; ws.getRow(4).height = 6;
+    // header
+    const hr = ws.getRow(5); hr.values = head; hr.height = 30;
+    hr.eachCell(c => { c.font = {bold:true, color:{argb:'FFFFFFFF'}, size:10}; c.fill = {type:'pattern', pattern:'solid', fgColor:{argb:NAVY}};
+      c.alignment = {vertical:'middle', horizontal:'center', wrapText:true}; c.border = {bottom:{style:'medium', color:{argb:TEAL}}}; });
+    // format angka per kolom
+    const fmt = head.map((h, i) => fotoCol[i] ? null : /\(rp\)/i.test(h) ? '"Rp" #,##0' : /kabel/i.test(h) ? '#,##0.0' : /\(m\)/i.test(h) ? '#,##0' : /latitude|longitude/i.test(h) ? '0.000000' : null);
+    // lebar kolom
+    head.forEach((h, i) => {
+      const col = ws.getColumn(i + 1);
+      if (fotoCol[i]) { col.width = 19.5; return; }
+      const pj = Math.max(h.length * .9, ...rows.map(r => String(r[i] ?? '').split('\n').reduce((m, t) => Math.max(m, t.length), 0)));
+      col.width = Math.min(46, Math.max(9, pj + 3));
+    });
+    // isi
+    const tugas = [];
+    rows.forEach((r, ri) => {
+      const row = ws.getRow(6 + ri);
+      row.values = r.map(v => v && typeof v === 'object' && '__foto' in v ? '' : (v ?? ''));
+      row.height = adaFoto ? FH * .75 + 8 : undefined;
+      for (let ci = 0; ci < n; ci++){
+        const c = row.getCell(ci + 1), v = r[ci];
+        c.alignment = {vertical:'middle', horizontal:(typeof v === 'number' ? 'right' : fotoCol[ci] ? 'center' : 'left'), wrapText:true, indent:fotoCol[ci] ? 0 : 1};
+        c.border = {top:{style:'thin', color:{argb:GARIS}}, bottom:{style:'thin', color:{argb:GARIS}}, left:{style:'thin', color:{argb:GARIS}}, right:{style:'thin', color:{argb:GARIS}}};
+        c.font = {size:10, color:{argb:'FF1E293B'}};
+        if (ri % 2) c.fill = {type:'pattern', pattern:'solid', fgColor:{argb:ZEBRA}};
+        if (fmt[ci] && typeof v === 'number') c.numFmt = fmt[ci];
+        if (v && typeof v === 'object' && '__foto' in v){
+          if (v.__foto) tugas.push({ri, ci, url:/^https?:/.test(v.__foto) ? v.__foto : fotoUrl(v.__foto)});
+          else { c.value = '-'; c.font = {size:10, color:{argb:'FF94A3B8'}}; }
+        }
+      }
+    });
+    // baris total untuk kolom meter / rupiah
+    const jumlah = head.map((h, i) => !!fmt[i] && /kabel|nominal/i.test(h));
+    if (jumlah.some(Boolean)){
+      const tr = ws.getRow(6 + rows.length); tr.height = 22;
+      tr.getCell(1).value = 'TOTAL';
+      fmt.forEach((f, i) => { if (!jumlah[i]) return; const L = ws.getColumn(i + 1).letter;
+        tr.getCell(i + 1).value = {formula:`SUBTOTAL(9,${L}6:${L}${5 + rows.length})`}; tr.getCell(i + 1).numFmt = f; });
+      for (let ci = 1; ci <= n; ci++){ const c = tr.getCell(ci); c.font = {bold:true, size:10, color:{argb:NAVY}};
+        c.fill = {type:'pattern', pattern:'solid', fgColor:{argb:'FFE6F7F5'}}; c.border = {top:{style:'medium', color:{argb:TEAL}}}; c.alignment = {vertical:'middle'}; }
+    }
+    ws.autoFilter = {from:{row:5, column:1}, to:{row:5 + rows.length, column:n}};
+    // unduh & tanam foto
+    let sel = 0, gagal = 0;
+    const kerja = async t => {
+      try {
+        const f = await fotoKecil(t.url);
+        const k = Math.min(FW / f.w, FH / f.h), w = Math.round(f.w * k), h = Math.round(f.h * k);
+        const id = wb.addImage({base64:f.b64, extension:'jpeg'});
+        const EMU = 9525, selW = 141, selH = (FH * .75 + 8) / .75;   // ukuran sel foto (px)
+        ws.addImage(id, {tl:{nativeCol:t.ci, nativeColOff:Math.round((selW - w) / 2 * EMU), nativeRow:5 + t.ri, nativeRowOff:Math.round((selH - h) / 2 * EMU)}, ext:{width:w, height:h},
+          editAs:'oneCell', hyperlinks:{hyperlink:t.url, tooltip:'Buka foto ukuran penuh'}});
+      } catch(_){
+        gagal++; const c = ws.getRow(6 + t.ri).getCell(t.ci + 1);
+        c.value = {text:'Lihat foto', hyperlink:t.url}; c.font = {size:10, underline:true, color:{argb:'FF0F766E'}};
+      }
+      sel++; if (tugas.length > 6 && sel % 5 === 0) toast(`Menyiapkan foto ${sel}/${tugas.length}…`);
+    };
+    for (let i = 0; i < tugas.length; i += 6) await Promise.all(tugas.slice(i, i + 6).map(kerja));
+    const buf = await wb.xlsx.writeBuffer();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    a.download = nama; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    toast(gagal ? `File Excel diunduh. ${gagal} foto tidak bisa dimuat (diganti link).` : 'File Excel diunduh.');
   } catch(x){ err(x); }
 }
 
@@ -1253,7 +1349,8 @@ function editProgres(x){
 $('#gXls').addEventListener('click', () => excel(`report-progress_${$('#gDari').value}_${$('#gSampai').value}.xlsx`, 'Progress',
   ['Tanggal','Jam','Teknisi','Stasiun','No. PO','HP PO','HP Pembangunan','HP RFS','OTB','ODC','ODP','Segmen','Item Progress (target/realisasi/sisa)','Remark Aktivitas','Teks Report'],
   prgFilter().map(x => [x.tanggal, fJamD.format(new Date(x.waktu)), x.teknisi, x.stasiun, x.no_po || '', x.hp_po || '', x.hp_pembangunan || '', x.hp_rfs || '',
-    triTeks(x.otb), triTeks(x.odc), triTeks(x.odp), x.segmen || '', (x.items || []).map(i => `${i.grup ? i.grup + ' - ' : ''}${i.nama}: ${triTeks([i.target, i.realisasi, i.sisa])}`).join('; '), x.remark || '', teksProgres(x)])));
+    triTeks(x.otb), triTeks(x.odc), triTeks(x.odp), x.segmen || '', (x.items || []).map(i => `${i.grup ? i.grup + ' - ' : ''}${i.nama}: ${triTeks([i.target, i.realisasi, i.sisa])}`).join('\n'), x.remark || '', teksProgres(x)]),
+  {judul:'Monitoring Progress · Pembangunan FTTH / Civil', periode:`Periode ${$('#gDari').value} s/d ${$('#gSampai').value}`}));
 
 /* ================= REPORT MITRA ================= */
 S.mitra = [];
@@ -1291,7 +1388,8 @@ $('#xMuat').addEventListener('click', () => muatMitra());
 $('#xBody').addEventListener('click', e => { const tr = e.target.closest('[data-mitra]'); if (tr) detailMitra(S.mitra.find(x => x.id === tr.dataset.mitra)); });
 $('#xXls').addEventListener('click', () => excel(`report-tarikan-dw-precon_${$('#xDari').value}_${$('#xSampai').value}.xlsx`, 'Tarikan DW PRECON',
   ['Tanggal','Jam','Teknisi','Nama Mitra','Nama Stasiun','ID ODC','ID ODP','Panjang Kabel DW (m)','Foto ODC','Foto ODP','Foto Kabel'],
-  mitraFilter().map(x => [x.tanggal, jamDari(x.waktu), x.teknisi, x.nama_mitra, x.stasiun, x.id_odc, x.id_odp, Number(x.kabel_dw), ...EVI_A.map(([k]) => x['foto_' + k] ? fotoUrl(x['foto_' + k]) : '')])));
+  mitraFilter().map(x => [x.tanggal, jamDari(x.waktu), x.teknisi, x.nama_mitra, x.stasiun, x.id_odc, x.id_odp, Number(x.kabel_dw), ...EVI_A.map(([k]) => FOTO(x['foto_' + k]))]),
+  {judul:'Report Tarikan Kabel DW / PRECON', periode:`Periode ${$('#xDari').value} s/d ${$('#xSampai').value}`}));
 function detailMitra(x){
   if (!x) return;
   panel(`<div class="row"><div><h2 style="font-size:18px;margin:0">${esc(x.nama_mitra)} · ${esc(x.stasiun)}</h2><span class="sub">${esc(x.teknisi)} · ${esc(fWaktuD(x.waktu))}</span></div><span class="spacer"></span><button class="btn sm" type="button" data-tutup>Tutup</button></div>
@@ -1561,7 +1659,8 @@ async function unggahBukti(file){
 $('#fXls').addEventListener('click', () => excel(`kasbon_${$('#fBulan').value || 'semua'}.xlsx`, 'Kasbon',
   ['Tanggal Pengajuan','Jam','Nama Teknisi','Username','Nominal (Rp)','Keperluan','Bank / E-wallet','No. Rekening','Atas Nama','Status','Diproses Oleh','Tanggal Transfer','Catatan','Bukti Transfer'],
   finFilter(false).map(k => [k.tanggal, fJamD.format(new Date(k.created_at)), k.teknisi, k.username, Number(k.nominal), k.keperluan, k.bank, k.no_rek, k.atas_nama, k.status, k.diproses_oleh || '',
-    k.ditransfer_at ? fTgl.format(new Date(k.ditransfer_at)) + ' ' + fJamD.format(new Date(k.ditransfer_at)) : '', k.catatan || '', k.bukti_path ? fotoUrl(k.bukti_path) : ''])));
+    k.ditransfer_at ? fTgl.format(new Date(k.ditransfer_at)) + ' ' + fJamD.format(new Date(k.ditransfer_at)) : '', k.catatan || '', FOTO(k.bukti_path)]),
+  {judul:'Finance · Kasbon Teknisi', periode:$('#fBulan').value ? 'Bulan ' + $('#fBulan').value : 'Semua periode'}));
 
 /* ================= GANTI PASSWORD ================= */
 $('#btnPw').addEventListener('click', () => {
