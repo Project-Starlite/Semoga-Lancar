@@ -4,10 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1B3F">
-<meta name="starlite-build" content="20261216181402">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%230B1B3F%27/%3E%3Crect%20x%3D%278%27%20y%3D%278%27%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2712%27%20fill%3D%27%232F6BFF%27/%3E%3Cpath%20d%3D%27M32%2014l4.8%2011.6L48%2030l-11.2%204.4L32%2046l-4.8-11.6L16%2030l11.2-4.4z%27%20fill%3D%27%23fff%27/%3E%3C/svg%3E">
+<meta name="starlite-build" content="20261217150000">
 <title>Arka Wijaya Infrastruktur</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 50 50' aria-hidden='true'%3E%3Crect x='0' y='7' width='41' height='41' rx='11' fill='%230C2340'/%3E%3Ctext x='20.5' y='35.6' text-anchor='middle' font-family=''Plus Jakarta Sans',system-ui,sans-serif' font-size='19' font-weight='800' letter-spacing='-1' fill='%23FFFFFF'%3EAW%3C/text%3E%3Ccircle cx='39' cy='9' r='2.7' fill='%2314B8A6'/%3E%3Cpath d='M39 3.4a5.6 5.6 0 0 1 5.6 5.6M39-.6a9.6 9.6 0 0 1 9.6 9.6' fill='none' stroke='%2314B8A6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 50 50'%3E%3Crect x='0.6' y='7.6' width='39.8' height='39.8' rx='10.5' fill='%23FFFFFF' stroke='%23D5DCE6' stroke-width='1.2'/%3E%3Ctext x='20.5' y='35.2' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='19' font-weight='800' letter-spacing='-1' fill='%230C2340'%3EAW%3C/text%3E%3Ccircle cx='39' cy='9' r='2.7' fill='%2314B8A6'/%3E%3Cpath d='M39 3.4a5.6 5.6 0 0 1 5.6 5.6M39-.6a9.6 9.6 0 0 1 9.6 9.6' fill='none' stroke='%2314B8A6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -16,6 +15,11 @@
   .boot b{display:block;color:#fff;font-size:18px;letter-spacing:.08em;margin-bottom:6px}
   .boot i{display:block;width:28px;height:28px;margin:0 auto 14px;border:3px solid #2F6BFF;border-right-color:transparent;border-radius:50%;animation:bt .8s linear infinite}
   @keyframes bt{to{transform:rotate(360deg)}}
+.absPin{background:none;border:0}
+.absPin .ph{position:relative;display:block;width:46px;height:46px;border-radius:50%;border:3px solid #14B8A6;background:#0C2340;box-shadow:0 2px 6px rgba(12,35,64,.35);cursor:pointer}
+.absPin .ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#fff}
+.absPin .ph b{display:grid;place-items:center;height:100%;color:#fff;font-size:14px;font-weight:800}
+.absPin .ph::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-7px;border:7px solid transparent;border-top:8px solid #14B8A6;border-bottom:0}
 </style>
 <script>
 window.APP_CONFIG = {
@@ -912,8 +916,13 @@ function renderAbsensi(){
   setTimeout(() => S.maps.a.invalidateSize(), 60);
   S.maps.aLay.clearLayers(); const el = css('--electric'), pts = [];
   S.lokasi.forEach(l => L.circle([l.lat, l.lng], {radius:l.radius, color:el, weight:1, fillOpacity:.06}).addTo(S.maps.aLay).bindTooltip(esc(l.nama)));
-  rows.forEach(a => { L.circleMarker([a.lat, a.lng], {radius:8, color:'#fff', weight:2.5, fillColor:el, fillOpacity:1}).addTo(S.maps.aLay)
-    .bindTooltip(`${esc(a.teknisi)} · ${String(a.jam).slice(0, 5)}`); pts.push([a.lat, a.lng]); });
+  rows.forEach(a => {
+    const ikon = L.divIcon({className:'absPin', iconSize:[46, 54], iconAnchor:[23, 54], tooltipAnchor:[0, -50],
+      html:`<span class="ph">${a.foto_path ? `<img src="${esc(fotoUrl(a.foto_path))}" alt="" loading="lazy">` : `<b>${esc(inisial(a.teknisi))}</b>`}</span>`});
+    L.marker([a.lat, a.lng], {icon:ikon, riseOnHover:true}).addTo(S.maps.aLay)
+      .bindTooltip(`${esc(a.teknisi)} · ${String(a.jam).slice(0, 5)}`)
+      .on('click', () => { const tr = document.querySelector(`#aBody [data-abs="${a.id}"]`); if (tr) tr.click(); });
+    pts.push([a.lat, a.lng]); });
   if (pts.length) S.maps.a.fitBounds(L.latLngBounds(pts).pad(.2), {maxZoom:16});
 }
 $('#aBody').addEventListener('click', e => {
